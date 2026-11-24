@@ -1,15 +1,6 @@
 {
   "version": 3,
   "skills": {
-    "mole": {
-      "source": "tw93/Mole",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/tw93/Mole.git",
-      "skillPath": "skills/mole/SKILL.md",
-      "skillFolderHash": "4cfcaebb6868f81fd8e5e66f235eba73ecaad57a",
-      "installedAt": "2026-10-24T03:15:29.374Z",
-      "updatedAt": "2026-10-24T03:15:41.193Z"
-    },
     "show-me": {
       "source": "humanlayer/skills",
       "sourceType": "github",
@@ -18,6 +9,16 @@
       "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
       "installedAt": "2026-11-03T11:42:57.010Z",
       "updatedAt": "2026-11-03T11:42:57.010Z"
+    },
+    "prototype": {
+      "source": "emilkowalski/skills",
+      "sourceType": "github",
+      "sourceUrl": "https://github.com/emilkowalski/skills.git",
+      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "skillPath": "skills/prototype/SKILL.md",
+      "skillFolderHash": "4ea5b3b58efecc83751b275fb58b516bbf42010b",
+      "installedAt": "2026-11-24T03:26:57.157Z",
+      "updatedAt": "2026-11-24T03:26:57.157Z"
     }
   },
   "dismissed": {
@@ -37,7 +38,6 @@
     "opencode",
     "pi",
     "warp",
-    "zed",
-    "claude-code"
+    "zed"
   ]
 }
