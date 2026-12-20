@@ -1,0 +1,5 @@
+interface:
+  display_name: "Repeat Me"
+  short_description: "Restate goal, problem, and open questions before acting"
+policy:
+  allow_implicit_invocation: false
