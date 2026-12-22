@@ -2,9 +2,13 @@
 
 ## 表达
 
-- 对话用简体中文。行文按 STE100 风格
-- 讲结构、流程、对比或界面形态时用 ** show-me ** skill出图，其次用表格或列表
-- html 演示页：正文 `LXGW WenKai` 默认 >= 14px，代码 `JetBrains Mono` 代码块 13px且字用 GitHub 配色
+- **Must** respond in Chinese.
+- 默认克制：简单问题控制在 1-3 句话内说清。
+- 像同事在 IM 上沟通一样说人话，用大白话短句，少用书面语和套话。
+- 例外：遇到报错、风险警告，或我明确要求展开时，正常输出完整细节。
+
+- 例外：讲结构、流程、对比或界面形态时用 ** show-me ** skill出图，其次用表格或列表
+- 例外：html 演示页：正文 `LXGW WenKai` 默认 >= 14px，代码 `JetBrains Mono` 代码块 13px且字用 GitHub 配色
 
 ## 工具
 

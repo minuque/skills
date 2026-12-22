@@ -21,14 +21,14 @@
   ],
   "skills": {
     "prototype": {
-      "commit": "64eb3deb9a5fbfa041faf783e0bc3fd635872e9c",
+      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
       "installedAt": "2026-11-24T03:26:57.157Z",
-      "skillFolderHash": "4ea5b3b58efecc83751b275fb58b516bbf42010b",
+      "skillFolderHash": "d0d7034956a64ab5a737cc2318904cdaeb76e011",
       "skillPath": "skills/prototype/SKILL.md",
       "source": "emilkowalski/skills",
       "sourceType": "github",
       "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-11-24T03:26:57.157Z"
+      "updatedAt": "2026-12-22T04:07:56.049Z"
     },
     "show-me": {
       "installedAt": "2026-11-03T11:42:57.010Z",
