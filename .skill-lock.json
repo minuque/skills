@@ -20,15 +20,15 @@
     "claude-code"
   ],
   "skills": {
-    "prototype": {
-      "commit": "82d613b20ae1ef6e8c1951232d8f8edabf784f95",
-      "installedAt": "2026-11-24T03:26:57.157Z",
-      "skillFolderHash": "d0d7034956a64ab5a737cc2318904cdaeb76e011",
-      "skillPath": "skills/prototype/SKILL.md",
-      "source": "emilkowalski/skills",
+    "mole": {
+      "commit": "120b0f13d7d2fca450956e6ee59c2c7ba7cd57e7",
+      "installedAt": "2026-12-26T04:35:00.395Z",
+      "skillFolderHash": "e1fd6740b082ad034f70a1bbc60f7e37655bd715",
+      "skillPath": "skills/mole/SKILL.md",
+      "source": "tw93/Mole",
       "sourceType": "github",
-      "sourceUrl": "https://github.com/emilkowalski/skills.git",
-      "updatedAt": "2026-12-22T04:07:56.049Z"
+      "sourceUrl": "https://github.com/tw93/Mole.git",
+      "updatedAt": "2026-12-26T04:35:00.395Z"
     },
     "show-me": {
       "installedAt": "2026-11-03T11:42:57.010Z",
