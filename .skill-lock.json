@@ -30,15 +30,6 @@
       "sourceUrl": "https://github.com/tw93/Mole.git",
       "updatedAt": "2026-12-26T04:35:00.395Z"
     },
-    "show-me": {
-      "installedAt": "2026-11-03T11:42:57.010Z",
-      "skillFolderHash": "362200ac2fb3c17b765049444e88de73767e6d08",
-      "skillPath": "plugins/show-me/skills/show-me/SKILL.md",
-      "source": "humanlayer/skills",
-      "sourceType": "github",
-      "sourceUrl": "https://github.com/humanlayer/skills.git",
-      "updatedAt": "2026-11-03T11:42:57.010Z"
-    }
   },
   "version": 3
 }

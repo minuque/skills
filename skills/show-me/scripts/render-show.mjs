@@ -22,7 +22,6 @@ code,pre,.mono{font:13px/1.55 'JetBrains Mono',ui-monospace,Consolas,monospace}
 aside{display:flex;flex-direction:column;min-height:0}
 .head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:18px 16px 10px}
 .head h1{margin:0;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.subhead{padding:0 16px 10px;color:var(--show-muted);font-size:13px}
 #progress{color:var(--show-muted);flex:none}
 #search,#note{height:32px;padding:0 12px;border:1px solid var(--show-field-line);border-radius:8px;background:var(--show-field);transition:border-color .15s}
 #search:hover,#note:hover{border-color:var(--show-field-hover)}
@@ -75,6 +74,7 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-hei
 .card-head .card-meta{flex:1;min-width:0}
 .card-head .card-title{font-weight:600;font-size:14px}
 .card-head .card-summary{color:var(--show-muted);font-size:13px}
+.cards[data-layout=tabs] .pill-pick{display:none}
 .card-body{padding:18px;min-width:0;overflow:auto}
 .pill-pick{height:28px;padding:0 10px;border:1px solid var(--show-field-line);border-radius:7px;font-size:13px;white-space:nowrap}
 .pill-pick[aria-pressed=true]{border-color:var(--show-ok);color:var(--show-ok)}
@@ -744,7 +744,6 @@ ${customCss}
 <body data-single="${String(single)}">
 <aside data-uncommentable>
   <div class="head"><h1>${escapeHtml(spec.title)}</h1><span id="progress" class="mono"></span></div>
-  ${spec.subtitle ? `<div class="subhead">${escapeHtml(spec.subtitle)}</div>` : ""}
   <input id="search" type="search" placeholder="筛选" aria-label="筛选分组或步骤">
   <nav id="list" aria-label="大纲"></nav>
   <div class="foot"><span class="sync-bar"></span><button type="button" class="act" data-copy-feedback>复制反馈</button></div>
