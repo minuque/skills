@@ -6,7 +6,9 @@ disable-model-invocation: false
 
 Help the user understand the current topic of conversation visually. Skip the preamble and keep prose brief. Pick the smallest view that makes the key point clear.
 
-- Show logic or an algorithm as pseudocode:
+## Lightweight views (inline in chat)
+
+- **Logic or algorithm** → pseudocode:
 
 ```text
 on(save)
@@ -16,7 +18,7 @@ on(save)
   return fresh result
 ```
 
-- Show runtime control flow as a call tree:
+- **Runtime control flow** → call tree:
 
 ```text
 submitForm
@@ -26,7 +28,7 @@ submitForm
   navigateToSession
 ```
 
-- Show UI structure as a component tree, including state and module boundaries that matter:
+- **UI structure** → component tree with state and module boundaries:
 
 ```tsx
 <SessionPage> (apps/example/src/routes/session.tsx)
@@ -35,94 +37,52 @@ submitForm
     <RunSkillButton> (packages/ui)
 ```
 
-- Show file responsibility or a broad refactor as a shallow file tree:
+- **File responsibility / refactor** → shallow file tree or `diff` matching the surrounding shape (component diff, file-layout diff, call-tree diff, control-flow diff).
+- **Interactions / data flow** → Mermaid (`flowchart`, `sequenceDiagram`, `stateDiagram-v2`).
+- **Copyable target shape** → whole code block when most of it is new or omitted context would hide ownership.
 
-```text
-src/
-├── commands/       # parses user actions
-├── sessions/       # owns session state
-└── transport/      # sends API requests
-```
+## Interactive HTML prototypes & visual explainers
 
-- Show component interaction, control flow, or data flow with Mermaid:
+When a UI design comparison, state inventory, interactive prototype, or multi-step architecture flow is too rich for Mermaid, produce one focused HTML page.
 
-```mermaid
-sequenceDiagram
-    participant User
-    participant UI
-    participant Daemon
-    User->>UI: choose command
-    UI->>Daemon: send expanded prompt
-    Daemon-->>UI: stream result
-```
+### 1. Choose whether to use the shell script
 
-- Use `diff` when the point is what changes and the surrounding shape already exists. Match the diff shape to the topic.
+- **Use `scripts/render-show.mjs` (relative to this skill directory)** for multi-option comparisons, before/after interactive demos, or multi-step explainers. The shell handles `LXGW WenKai` / `JetBrains Mono` typography, Light/Dark switching, keyboard shortcuts (`1-9`, `Shift+Tab`, `←/→`, `R`), side-by-side vs single view, `data-uncommentable` chrome, Magpie `db` (`show-decisions`) + pin `comments` sync, and local fallback copy.
+- **Write a standalone minimal HTML** only for a simple one-page infographic, chart, or static diagram that needs no switching or feedback.
 
-For a component change:
+Write a `spec.json` and render:
 
-```diff
- <SessionPage>
-   useSessionEvents()
-   <SessionToolbar>
-+    <RunSkillButton />
-   <SessionTimeline>
-+    <SkillResultCard />
-```
-
-For a file-layout change:
-
-```diff
- src/
- ├── commands/
-+│   └── show-me.ts       # expands the slash command
- ├── sessions/
--└── transport.ts
-+└── transport/
-+    ├── client.ts
-+    └── stream.ts
-```
-
-For a call-tree or call-stack change:
-
-```diff
- submitForm
-   createSession
-     persistPrompt
-+    expandSkillMention
-     launchAgent
--  navigateToSession
-+  navigateToSession
-+    subscribeToEvents
-```
-
-For a state or control-flow change:
-
-```diff
- on(save)
--  write content
-+  if content is unchanged
-+    return cached result
-+  write new content
-+  invalidate cache
-```
-
-- Show the whole block when most of it is new, when omitted context would hide ownership or order, or when the user needs a copyable target shape:
-
-```ts
-function expandSkill(command: string): string {
-  const skillName = command.slice(1)
-  return `use the ${skillName} skill`
+```json
+{
+  "title": "输入框方案对比",
+  "mode": "compare",
+  "cssFile": "demo.css",
+  "scriptFile": "demo.js",
+  "groups": [
+    {
+      "id": "toolbar",
+      "title": "底部工具栏",
+      "layout": "side",
+      "options": [
+        { "id": "compact", "title": "方案 A · 紧凑单行", "summary": "信息密度高", "htmlFile": "compact.html" },
+        { "id": "split", "title": "方案 B · 双行分栏", "htmlFile": "split.html" }
+      ]
+    }
+  ]
 }
 ```
 
-- For a visual UI, layout, state comparison, or concept too dense for Mermaid, write one focused HTML file — a diagram, an infographic, or a short slide deck, whichever fits the point. Match the product's colors, type, spacing, and components; use real labels and data; support desktop and mobile. Then open it for the user:
+For multi-step flows, set `"mode": "steps"` and provide `"steps": [{ "id", "group", "title", "summary", "html" | "htmlFile" }]`. Fragments may style with `--show-frame / --show-canvas / --show-panel / --show-card / --show-line / --show-text / --show-muted / --show-accent / --show-ok / --show-warn / --show-bad` and hook `window.ShowKit.onSelect(fn)` / `window.ShowKit.onReplay(fn)`.
 
+```sh
+node scripts/render-show.mjs <spec.json> <output.html>
 ```
-Bash(open path/to/show-me-{description}.html)
-```
 
-### guidance
+### 2. Self-check & deliver
 
-Place each visual next to the short text it supports. Keep only the calls, files, props, states, and boundaries needed to answer the user's current question or the options to resolve the current discussion point.
+- **With Magpie**: publish via `publish_artifact` with `capabilities: {"db": {}, "comments": {}}`, then run `artifact_check` to confirm zero JS/runtime errors before handing it to the user. When reading feedback later, check both `artifact_data` (`show-decisions` collection) and `artifact_comments`.
+- **Without Magpie**: open the generated local HTML and ask the user to click「复制反馈」to paste back selections and notes.
 
-You may use one of these, you may use several, it is unlikely you will use all of them. Use your judgement and don't overwhelm the user.
+### Guidance
+
+Match the product's colors, typography, spacing, and real labels/data; support light and dark themes. Keep only the calls, files, props, states, and boundaries needed to resolve the current discussion point—don't overwhelm the user.
