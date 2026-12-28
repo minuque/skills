@@ -6,11 +6,29 @@ import test from "node:test"
 
 import { renderShowHtml } from "./render-show.mjs"
 
-test("renders compare mode with multiple groups, comment targets, and Magpie db collection", () => {
+test("renders compare mode with pickable, before-after badges, and hidden replay by default", () => {
   const html = renderShowHtml({
     title: "输入框方案对比",
     mode: "compare",
     groups: [
+      {
+        id: "overview",
+        title: "现状总览",
+        pickable: false,
+        options: [
+          { id: "arch", title: "架构图", html: "<div>Arch</div>" },
+          { id: "files", title: "文件边界", html: "<div>Files</div>" },
+        ],
+      },
+      {
+        id: "diff",
+        title: "改前改后",
+        kind: "before-after",
+        options: [
+          { id: "now", title: "旧输入栏", html: "<div>Old</div>" },
+          { id: "next", title: "新输入栏", html: "<div>New</div>" },
+        ],
+      },
       {
         id: "toolbar",
         title: "底部工具栏",
@@ -20,17 +38,15 @@ test("renders compare mode with multiple groups, comment targets, and Magpie db 
           { id: "split", title: "双行分栏", html: "<div class='demo'>B</div>" },
         ],
       },
-      {
-        id: "queue",
-        title: "待发队列",
-        options: [{ id: "tray", title: "托盘式", html: "<div>Tray</div>" }],
-      },
     ],
   })
 
   assert.match(html, /data-single="false"/)
-  assert.match(html, /data-comment-target="toolbar\/compact"/)
-  assert.match(html, /data-comment-target="toolbar\/split"/)
+  assert.match(html, /id="replay" class="act" title="快捷键 R" hidden/)
+  assert.match(html, /<span class="ba-tag">现在<\/span>/)
+  assert.match(html, /<span class="ba-tag after">改后<\/span>/)
+  assert.doesNotMatch(html, /data-card-pick="arch"/)
+  assert.match(html, /data-card-pick="compact"/)
   assert.match(html, /show-decisions\//)
   assert.match(html, /LXGW WenKai/)
   assert.match(html, /JetBrains Mono/)
@@ -62,6 +78,7 @@ test("renders steps mode and escapes script closing tags safely", () => {
   const html = renderShowHtml({
     title: "通信链路",
     mode: "steps",
+    replayable: true,
     script: "window.ShowKit.onReplay(() => console.log('</script>'))",
     steps: [
       { id: "s1", group: "启动", title: "建立 WS", html: "<svg></svg>" },
@@ -69,6 +86,7 @@ test("renders steps mode and escapes script closing tags safely", () => {
     ],
   })
   assert.match(html, /"mode":"steps"/)
+  assert.match(html, /id="replay" class="act" title="快捷键 R">重播/)
   assert.match(html, /data-comment-target="s1"/)
   assert.doesNotMatch(html, /console\.log\('<\/script>'\)/)
 })

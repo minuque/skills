@@ -10,7 +10,7 @@ const CSS = `
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html,body{height:100%;margin:0}
-body{display:grid;grid-template-columns:256px minmax(0,1fr);background:var(--show-frame);color:var(--show-text);font:14px/1.6 'LXGW WenKai','LXGW WenKai Screen','霞鹜文楷',system-ui,-apple-system,sans-serif}
+body{display:grid;grid-template-columns:272px minmax(0,1fr);background:var(--show-frame);color:var(--show-text);font:14px/1.6 'LXGW WenKai','LXGW WenKai Screen','霞鹜文楷',system-ui,-apple-system,sans-serif}
 body[data-single=true]{grid-template-columns:minmax(0,1fr)}
 body[data-single=true] aside{display:none}
 body[data-single=true] main{margin:8px}
@@ -20,8 +20,8 @@ button:disabled{cursor:default;opacity:.45}
 :focus-visible{outline:3px solid var(--show-ring);outline-offset:0}
 code,pre,.mono{font:13px/1.55 'JetBrains Mono',ui-monospace,Consolas,monospace}
 aside{display:flex;flex-direction:column;min-height:0}
-.head{display:flex;align-items:baseline;justify-content:space-between;gap:8px;padding:18px 16px 10px}
-.head h1{margin:0;font-size:16px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;padding:18px 16px 10px}
+.head h1{margin:0;font-size:15px;line-height:1.4;font-weight:600;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 #progress{color:var(--show-muted);flex:none}
 #search,#note{height:32px;padding:0 12px;border:1px solid var(--show-field-line);border-radius:8px;background:var(--show-field);transition:border-color .15s}
 #search:hover,#note:hover{border-color:var(--show-field-hover)}
@@ -33,7 +33,7 @@ aside{display:flex;flex-direction:column;min-height:0}
 .item{display:grid;flex:none;grid-template-columns:8px minmax(0,1fr) auto;gap:0 10px;width:100%;padding:8px 10px;border-radius:8px;text-align:left;align-items:start}
 .item:hover{background:var(--show-hover)}
 .item[aria-current=true]{background:var(--show-active);box-shadow:var(--show-lift)}
-.item .label{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item .label{line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .item .meta{grid-column:2/-1;color:var(--show-muted);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item .badge{color:var(--show-muted);font-size:12px}
 .dot{width:8px;height:8px;margin-top:7px;border:1.5px solid var(--show-muted);border-radius:50%}
@@ -62,8 +62,8 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-hei
 .act[data-mark=pick][aria-pressed=true]{color:var(--show-ok)}
 .act[data-mark=maybe][aria-pressed=true]{color:var(--show-warn)}
 .act[data-mark=drop][aria-pressed=true]{color:var(--show-bad)}
-#canvas{overflow:auto;padding:24px;background:radial-gradient(var(--show-dot) 1px,transparent 1px) 0 0/16px 16px var(--show-canvas)}
-#stage{max-width:1440px;margin:0 auto}
+#canvas{display:flex;flex-direction:column;overflow:auto;padding:24px;background:radial-gradient(var(--show-dot) 1px,transparent 1px) 0 0/16px 16px var(--show-canvas)}
+#stage{width:100%;max-width:1440px;margin:auto}
 .cards{display:grid;gap:16px}
 .cards[data-layout=side]{grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr))}
 .card{display:flex;flex-direction:column;min-width:0;border:1px solid var(--show-line);border-radius:12px;background:var(--show-card);overflow:hidden}
@@ -72,7 +72,9 @@ main{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-width:0;min-hei
 .card[data-mark=drop]{opacity:.72}
 .card-head{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--show-line);background:var(--show-panel)}
 .card-head .card-meta{flex:1;min-width:0}
-.card-head .card-title{font-weight:600;font-size:14px}
+.card-head .card-title{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
+.ba-tag{display:inline-flex;align-items:center;height:20px;padding:0 7px;border-radius:6px;font-size:12px;font-weight:500;border:1px solid var(--show-line);background:var(--show-canvas);color:var(--show-muted)}
+.ba-tag.after{border-color:transparent;background:var(--show-accent);color:#fff}
 .card-head .card-summary{color:var(--show-muted);font-size:13px}
 .cards[data-layout=tabs] .pill-pick{display:none}
 .card-body{padding:18px;min-width:0;overflow:auto}
@@ -106,6 +108,7 @@ function normalizeSpec(raw, baseDir) {
   const title = String(raw.title ?? "设计预览").trim() || "设计预览"
   const subtitle = String(raw.subtitle ?? "").trim()
   const theme = raw.theme === "light" || raw.theme === "dark" ? raw.theme : "auto"
+  const replayable = Boolean(raw.replayable)
   const css = resolveText(raw.css, raw.cssFile, baseDir)
   const script = resolveText(raw.script, raw.scriptFile, baseDir)
 
@@ -125,6 +128,8 @@ function normalizeSpec(raw, baseDir) {
         title: String(step.title ?? id),
         subtitle: String(step.subtitle ?? ""),
         section: String(step.group ?? ""),
+        kind: "steps",
+        pickable: false,
         layout: "tabs",
         options: [
           {
@@ -163,12 +168,22 @@ function normalizeSpec(raw, baseDir) {
           html: resolveText(option.html, option.htmlFile, baseDir),
         }
       })
+      const kind = group.kind === "before-after" ? "before-after" : "options"
+      const pickable =
+        typeof group.pickable === "boolean"
+          ? group.pickable
+          : kind === "before-after"
+            ? false
+            : options.length > 1
+      const defaultLayout = kind === "before-after" ? "side" : "tabs"
       return {
         id,
         title: String(group.title ?? id),
         subtitle: String(group.subtitle ?? ""),
         section: String(group.section ?? ""),
-        layout: group.layout === "side" ? "side" : "tabs",
+        kind,
+        pickable,
+        layout: group.layout === "side" || group.layout === "tabs" ? group.layout : defaultLayout,
         options,
       }
     })
@@ -185,22 +200,29 @@ function normalizeSpec(raw, baseDir) {
     .digest("hex")
     .slice(0, 16)
 
-  return { id, mode, title, subtitle, theme, css, script, groups }
+  return { id, mode, title, subtitle, theme, replayable, css, script, groups }
 }
 
 function buildStageMarkup(spec) {
   return spec.groups
     .map((group) => {
       const cards = group.options
-        .map((option) => {
+        .map((option, idx) => {
           const target =
             spec.mode === "steps" ? group.id : `${group.id}/${option.id}`
+          const baBadge =
+            group.kind === "before-after" && idx < 2
+              ? `<span class="ba-tag${idx === 1 ? " after" : ""}">${idx === 0 ? "现在" : "改后"}</span>`
+              : ""
+          const pickButton = group.pickable
+            ? `<button type="button" class="pill-pick" data-card-pick="${escapeHtml(option.id)}">✓ 选这个</button>`
+            : ""
           const head =
             spec.mode === "steps"
               ? option.summary
                 ? `<div class="card-head" data-uncommentable><div class="card-meta"><div class="card-summary">${escapeHtml(option.summary)}</div></div></div>`
                 : ""
-              : `<div class="card-head" data-uncommentable><div class="card-meta"><div class="card-title">${escapeHtml(option.title)}</div>${option.summary ? `<div class="card-summary">${escapeHtml(option.summary)}</div>` : ""}</div><button type="button" class="pill-pick" data-card-pick="${escapeHtml(option.id)}">✓ 选这个</button></div>`
+              : `<div class="card-head" data-uncommentable><div class="card-meta"><div class="card-title">${baBadge}<span>${escapeHtml(option.title)}</span></div>${option.summary ? `<div class="card-summary">${escapeHtml(option.summary)}</div>` : ""}</div>${pickButton}</div>`
           return `<section class="card" data-group-id="${escapeHtml(group.id)}" data-option-id="${escapeHtml(option.id)}" data-comment-target="${escapeHtml(target)}" hidden>${head}<div class="card-body">${option.html}</div></section>`
         })
         .join("")
@@ -366,10 +388,12 @@ function client() {
 
   const groupState = (group) => {
     const entry = entryOf(group.id)
-    if (entry.picked) return "pick"
-    const values = Object.values(entry.marks ?? {})
-    if (values.includes("maybe")) return "maybe"
-    if (values.length > 0 && values.every((v) => v === "drop")) return "drop"
+    if (group.pickable) {
+      if (entry.picked) return "pick"
+      const values = Object.values(entry.marks ?? {})
+      if (values.includes("maybe")) return "maybe"
+      if (values.length > 0 && values.every((v) => v === "drop")) return "drop"
+    }
     if (entry.note?.trim()) return "noted"
     return ""
   }
@@ -391,13 +415,13 @@ function client() {
       row.dataset.state = groupState(g)
       row.setAttribute("aria-current", String(index === state.groupIndex))
       const entry = entryOf(g.id)
-      const pickedOpt = entry.picked ? g.options.find((o) => o.id === entry.picked) : null
+      const pickedOpt = g.pickable && entry.picked ? g.options.find((o) => o.id === entry.picked) : null
       const badge =
         mode === "steps"
           ? `${index + 1}`
           : pickedOpt
             ? "已选"
-            : g.options.length > 1
+            : g.pickable && g.options.length > 1
               ? `${g.options.length}案`
               : ""
       row.append(
@@ -432,7 +456,7 @@ function client() {
           const btn = el("button", "", `${idx + 1}. ${opt.title}`)
           btn.type = "button"
           btn.setAttribute("aria-pressed", String(state.layoutByGroup[g.id] !== "side" && idx === activeIdx))
-          if (entry.picked === opt.id) btn.textContent = `✓ ${idx + 1}. ${opt.title}`
+          if (g.pickable && entry.picked === opt.id) btn.textContent = `✓ ${idx + 1}. ${opt.title}`
           btn.onclick = () => {
             state.layoutByGroup[g.id] = "tabs"
             state.optionByGroup[g.id] = idx
@@ -466,7 +490,7 @@ function client() {
       cards.forEach((card, idx) => {
         const optionId = card.dataset.optionId
         card.hidden = layout === "tabs" && idx !== activeIdx
-        const mark = entry.marks?.[optionId] ?? ""
+        const mark = g.pickable ? (entry.marks?.[optionId] ?? "") : ""
         card.dataset.mark = mark
         const pickBtn = card.querySelector("[data-card-pick]")
         if (pickBtn) {
@@ -487,7 +511,7 @@ function client() {
       const activeMark = entry.marks?.[opt.id] ?? ""
       const layout = state.layoutByGroup[g.id] ?? "tabs"
       controls.replaceChildren()
-      if (layout === "tabs" || g.options.length === 1) {
+      if (g.pickable && (layout === "tabs" || g.options.length === 1)) {
         for (const [key, label] of Object.entries(markLabels)) {
           const btn = el("button", "act", key === "pick" ? `✓ ${label}` : label)
           btn.type = "button"
@@ -579,13 +603,15 @@ function client() {
     const lines = [`# ${spec.title} 反馈`]
     for (const g of groups) {
       const entry = entryOf(g.id)
-      const picked = entry.picked ? g.options.find((o) => o.id === entry.picked) : null
-      const extras = Object.entries(entry.marks ?? {})
-        .filter(([optId, mark]) => mark !== "pick" && optId)
-        .map(([optId, mark]) => {
-          const opt = g.options.find((o) => o.id === optId)
-          return `${opt?.title ?? optId}:${markLabels[mark] ?? mark}`
-        })
+      const picked = g.pickable && entry.picked ? g.options.find((o) => o.id === entry.picked) : null
+      const extras = g.pickable
+        ? Object.entries(entry.marks ?? {})
+            .filter(([optId, mark]) => mark !== "pick" && optId)
+            .map(([optId, mark]) => {
+              const opt = g.options.find((o) => o.id === optId)
+              return `${opt?.title ?? optId}:${markLabels[mark] ?? mark}`
+            })
+        : []
       const note = entry.note?.trim()
       if (!picked && extras.length === 0 && !note) continue
       const summary = [
@@ -651,7 +677,7 @@ function client() {
       stepGroup(1)
       return
     }
-    if (event.key === "r" || event.key === "R") {
+    if ((event.key === "r" || event.key === "R") && !$("replay").hidden) {
       triggerReplay()
       return
     }
@@ -681,7 +707,11 @@ function client() {
     },
     onReplay: (fn) => {
       replayListeners.add(fn)
-      return () => replayListeners.delete(fn)
+      $("replay").hidden = false
+      return () => {
+        replayListeners.delete(fn)
+        if (!spec.replayable && replayListeners.size === 0) $("replay").hidden = true
+      }
     },
     select: (groupIndex, optionIndex) => {
       state.groupIndex = Math.max(0, Math.min(groups.length - 1, groupIndex))
@@ -713,11 +743,14 @@ export function renderShowHtml(rawSpec, { baseDir = process.cwd() } = {}) {
     title: spec.title,
     subtitle: spec.subtitle,
     theme: spec.theme,
+    replayable: spec.replayable,
     groups: spec.groups.map((group) => ({
       id: group.id,
       title: group.title,
       subtitle: group.subtitle,
       section: group.section,
+      kind: group.kind,
+      pickable: group.pickable,
       layout: group.layout,
       options: group.options.map((option) => ({
         id: option.id,
@@ -758,7 +791,7 @@ ${customCss}
     <div id="themes" class="seg" role="group" aria-label="主题">
       <button type="button" data-theme-key="light">Light</button><button type="button" data-theme-key="dark">Dark</button>
     </div>
-    <button type="button" id="replay" class="act" title="快捷键 R">重播</button>
+    <button type="button" id="replay" class="act" title="快捷键 R"${spec.replayable ? "" : " hidden"}>重播</button>
   </div>
   <div id="canvas"><div id="stage">${stageMarkup}</div></div>
   <div class="bar bottom" data-uncommentable>
